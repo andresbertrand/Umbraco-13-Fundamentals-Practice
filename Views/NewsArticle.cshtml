@@ -4,3 +4,16 @@
 @{
 	Layout = "Master.cshtml";
 }
+
+<article class="news-article">
+    <h1>@Model.Value("title")</h1>
+    <p class="date">Published: @Model.Value("publishedDate")</p>
+    
+    <div class="excerpt">
+        <p><strong>@Model.Value("excerpt")</strong></p>
+    </div>
+    
+    <div class="body-text">
+        @Html.Raw(Model.Value("bodyText"))
+    </div>
+</article>

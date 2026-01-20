@@ -4,3 +4,24 @@
 @{
 	Layout = "Master.cshtml";
 }
+
+<section class="service-list">
+    <h1>Our Services</h1>
+    
+    @if (Model.Children().Any())
+    {
+        <div class="services-grid">
+            @foreach (var service in Model.Children())
+            {
+                <div class="service-card">
+                    <h2><a href="@service.Url()">@service.Name()</a></h2>
+                    <p>@service.Value("shortDescription")</p>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No services available at this time.</p>
+    }
+</section>

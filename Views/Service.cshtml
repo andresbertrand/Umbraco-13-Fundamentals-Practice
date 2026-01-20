@@ -4,3 +4,23 @@
 @{
 	Layout = "Master.cshtml";
 }
+
+<section class="service-detail">
+    <h1>@Model.Value("serviceName")</h1>
+    
+    @if (Model.HasValue("icon"))
+    {
+        <img src="@Model.Value("icon").Url()" alt="@Model.Value("serviceName")" />
+    }
+    
+    <p class="short-description">@Model.Value("shortDescription")</p>
+    
+    <div class="body-text">
+        @Html.Raw(Model.Value("bodyText"))
+    </div>
+    
+    @if (Model.HasValue("price"))
+    {
+        <p class="price"><strong>Price: $@Model.Value("price")</strong></p>
+    }
+</section>

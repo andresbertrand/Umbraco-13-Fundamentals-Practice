@@ -4,3 +4,25 @@
 @{
 	Layout = "Master.cshtml";
 }
+
+<section class="news-list">
+    <h1>Latest News</h1>
+    
+    @if (Model.Children().Any())
+    {
+        <div class="news-grid">
+            @foreach (var article in Model.Children())
+            {
+                <article class="news-card">
+                    <h2><a href="@article.Url()">@article.Value("title")</a></h2>
+                    <p class="date">@article.Value("publishedDate")</p>
+                    <p>@article.Value("excerpt")</p>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No news articles available at this time.</p>
+    }
+</section>

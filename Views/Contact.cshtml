@@ -4,3 +4,11 @@
 @{
 	Layout = "Master.cshtml";
 }
+
+<section class="contact-page">
+    <h1>@Model.Value("pageTittle")</h1>
+    
+    <div class="contact-info">
+        @Html.Raw(Model.Value("bodyText"))
+    </div>
+</section>
