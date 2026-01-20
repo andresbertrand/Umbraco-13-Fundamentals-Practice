@@ -1,0 +1,51 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Cms.Core.Models;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.SiteSettings>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+	Layout ="Master.cshtml";
+}
+
+@{
+    var siteName = Model.Value<string>("siteName");
+    var logo = Model.Value<IPublishedContent>("logo");
+    var facebookLinks = Model.Value<List<Link>>("facebookUrl");
+    var instagramLinks = Model.Value<List<Link>>("instagramUrl");
+    var footerText = Model.Value<string>("footerText");
+}
+
+<div class="site-settings">
+    <h1>@siteName</h1>
+    
+    @if (logo != null)
+    {
+        <img src="@logo.Url()" alt="@siteName Logo" class="site-logo" />
+    }
+    
+    <div class="social-links">
+        <h3>Social Media</h3>
+        @if (facebookLinks != null && facebookLinks.Any())
+        {
+            <p><strong>Facebook:</strong> 
+                @foreach (var link in facebookLinks)
+                {
+                    <a href="@link.Url" target="_blank">@link.Url</a>
+                }
+            </p>
+        }
+        @if (instagramLinks != null && instagramLinks.Any())
+        {
+            <p><strong>Instagram:</strong> 
+                @foreach (var link in instagramLinks)
+                {
+                    <a href="@link.Url" target="_blank">@link.Url</a>
+                }
+            </p>
+        }
+    </div>
+    
+    <div class="footer-text">
+        <h3>Footer Text</h3>
+        <p>@footerText</p>
+    </div>
+</div>

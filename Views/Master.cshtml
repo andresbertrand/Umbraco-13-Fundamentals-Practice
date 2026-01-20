@@ -1,10 +1,16 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+
+@{
+    var root = Model.Root();
+    var settings = root.DescendantOfType("siteSettings");
+}
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
-    <title>@Model.Value("pageTitle") - Demo Site</title>
-    		<meta charset="utf-8" />
+        <title>@settings?.Value("siteName") - @Model.Value("pageTitle")</title>
+    	<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 		<link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
@@ -15,6 +21,8 @@
     <main>
         @RenderBody()
     </main>
-    @await Html.PartialAsync("Partials/_Footer")
+        <footer>
+          <p>@settings?.Value("footerText")</p>
+    </footer>
 </body>
 </html>
