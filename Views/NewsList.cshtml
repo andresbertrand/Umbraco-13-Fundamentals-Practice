@@ -3,20 +3,22 @@
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
 	Layout = "Master.cshtml";
+	var newsArticle = Model.Children("newsArticle").Where(x => x.IsVisible()).OrderByDescending(x => x.Value<DateTime>("publishedDate"));
 }
 
 <section class="news-list">
     <h1>Latest News</h1>
     
-    @if (Model.Children().Any())
+    @if (newsArticle.Any())
     {
         <div class="news-grid">
-            @foreach (var article in Model.Children())
+            @foreach (var article in newsArticle)
             {
                 <article class="news-card">
-                    <h2><a href="@article.Url()">@article.Value("title")</a></h2>
+                    <h2><a href="@article.Url()">@article.Value("tittle")</a></h2>
                     <p class="date">@article.Value("publishedDate")</p>
                     <p>@article.Value("excerpt")</p>
+                    <p>@article.Value("shortDescription")</p>
                 </article>
             }
         </div>

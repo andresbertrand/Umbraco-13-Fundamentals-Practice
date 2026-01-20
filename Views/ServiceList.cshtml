@@ -3,18 +3,20 @@
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
 	Layout = "Master.cshtml";
+	var services = Model.Children("service").Where(x => x.IsVisible());
 }
 
 <section class="service-list">
-    <h1>Our Services</h1>
+    <h1>@Model.Name()</h1>
     
-    @if (Model.Children().Any())
+    @if (services.Any())
     {
         <div class="services-grid">
-            @foreach (var service in Model.Children())
+            @foreach (var service in services)
             {
                 <div class="service-card">
                     <h2><a href="@service.Url()">@service.Name()</a></h2>
+                    <p class="date">Price: @service.Value("Price")</p>
                     <p>@service.Value("shortDescription")</p>
                 </div>
             }

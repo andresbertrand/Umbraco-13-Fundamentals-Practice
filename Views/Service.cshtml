@@ -10,7 +10,7 @@
     
     @if (Model.HasValue("icon"))
     {
-        <img src="@Model.Value("icon").Url()" alt="@Model.Value("serviceName")" />
+        <img src="@Model.Value("icon")" alt="@Model.Value("serviceName")" />
     }
     
     <p class="short-description">@Model.Value("shortDescription")</p>
