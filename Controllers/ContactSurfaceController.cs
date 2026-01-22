@@ -40,10 +40,10 @@ namespace Umbraco_13_Practice.Controllers
 		[ValidateAntiForgeryToken]
 		public IActionResult Submit(ContactFormModel model)
 		{
-			//_logger.LogInformation("=== ContactSurface POST Submit Called ===");
-			//_logger.LogInformation($"ModelState.IsValid: {ModelState.IsValid}");
-			//_logger.LogInformation($"Name: {model?.Name}");
-			//_logger.LogInformation($"Email: {model?.Email}");
+			_logger.LogInformation("=== ContactSurface POST Submit Called ===");
+			_logger.LogInformation($"ModelState.IsValid: {ModelState.IsValid}");
+			_logger.LogInformation($"Name: {model?.Name}");
+			_logger.LogInformation($"Email: {model?.Email}");
 
 			// Si el modelo no es válido, retornamos la misma página con los errores
 			if (!ModelState.IsValid)
@@ -60,15 +60,15 @@ namespace Umbraco_13_Practice.Controllers
 			}
 
 			// El formulario es válido
-			//_logger.LogInformation($"✓ Form VALID - Processing contact from {model.Name} ({model.Email})");
-			
+			_logger.LogInformation($"✓ Form VALID - Processing contact from {model.Name} ({model.Email})");
+
 			// TODO: Aquí iría la lógica para enviar email o guardar en BD
-			// _logger.LogInformation($"Contact message: {model.Message}");
-			
+			_logger.LogInformation($"Contact message: {model.Message}");
+
 			// Establecer la bandera de éxito en TempData
 			TempData["ContactSuccess"] = true;
-			//_logger.LogInformation("✓ Contact processed successfully - Redirecting");
-			
+			_logger.LogInformation("✓ Contact processed successfully - Redirecting");
+
 			// Redirigir a la página actual de Umbraco
 			return RedirectToCurrentUmbracoPage();
 		}
